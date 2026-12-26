@@ -171,7 +171,7 @@ Yes. Each main character's look is settled in pictures first, and every shot the
 
 ### What does a script to movie AI cost?
 
-Here, <!-- prices:start rates -->$0.30 a second at 720p, $0.45 at 1080p<!-- prices:end -->. A one-minute film is <!-- prices:start film seconds=60 -->$18 at 720p or $27 at 1080p<!-- prices:end -->, with its voices, music and edit. There is no subscription. [Every length](#what-it-costs).
+Here, <!-- prices:start rates -->$0.30 a second at 720p, $0.45 at 1080p<!-- prices:end -->. A one-minute film is <!-- prices:start film seconds=60 -->$18 at 720p or $27 at 1080p<!-- prices:end -->, with its voices, music and edit. There is no subscription. [Every length](#what-it-costs). By the pages of a screenplay: [AI short film maker](https://loopling.ai/guides/ai-short-film-generator).
 
 ### Do I keep the rights?
 
