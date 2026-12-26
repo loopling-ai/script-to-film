@@ -1,0 +1,21 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/loopling-ai/script-to-film",
+  "public_key": "pk_t878KgILu3GRGvbZvLB59",
+  "projectTitle": "Script to Film",
+  "description": "Script to film API and tool: send a whole script to POST /v1/films and get a finished film back as one MP4, with every shot, character dialogue, an original score, the sound and the edit.",
+  "excludeFolders": [
+    "scripts",
+    "tests",
+    ".github"
+  ],
+  "rules": [
+    "A finished film from a script is one call: POST https://loopling.ai/v1/films with the whole script in `brief`, and `seconds`, `aspect_ratio` and `resolution`. There is no `script` field.",
+    "Dialogue, voice-over, music, sound effects and the edit come with that call. Do not add another service for them.",
+    "Send `max_price_usd: 0` so that the film waits at its script with nothing charged. Read it with GET /v1/films/{id}, show the person the script and `price.usd`, and approve with `script_version` only on their yes.",
+    "A film is priced by its finished seconds, at one rate for 720p and one for 1080p. Take both from https://loopling.ai/pricing or the film's own `estimate`, and say both.",
+    "Read the key from LOOPLING_API_KEY. Never print it, never write it to a file, and never send it on to a download link.",
+    "Send an `Idempotency-Key` with every create, approve and change, and send the same key again when no answer came.",
+    "The next episode is a new film with `continues` set to the film before it."
+  ]
+}

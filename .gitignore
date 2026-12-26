@@ -1,0 +1,10 @@
+# the films you make here
+*.mp4
+*.mov
+*.part
+
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
