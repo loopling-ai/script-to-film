@@ -12,6 +12,8 @@ Claude Code, Codex, Cursor or any agent that takes skills can then do it from yo
 
 The agent needs your key in `LOOPLING_API_KEY`. A key needs one top-up, from $10.
 
+No key? Add [loopling's MCP server](https://github.com/loopling-ai/video-generation-mcp) to Claude, Claude Code, Codex or Cursor, sign in, and paste your script in the chat. A film made there runs to 15 minutes.
+
 ## With the API
 
 ```bash
