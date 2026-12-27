@@ -118,7 +118,6 @@ US dollars for the finished film: $0.30 a second at 720p, $0.45 at 1080p. From [
 - The studio's script costs nothing. Neither does a film that fails.
 - The length and the size set the price, never the number of shots, voices or characters.
 - The price you approve is the price of the film. It is held at your yes, and charged when the film is delivered.
-- Larger top-ups lower it: [volume pricing](https://loopling.ai/developers/docs/films#sec-volume).
 
 ## What you read before you pay
 
