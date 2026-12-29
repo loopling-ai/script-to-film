@@ -188,7 +188,7 @@ A film model. A video model makes one clip from one prompt, and the script, the 
 
 ### Can I do it in the browser?
 
-Yes: paste your script in the [Playground](https://loopling.ai/studio-1/playground).
+Yes: paste your script in the [Playground](https://loopling.ai/loopling-1.1/playground).
 
 ---
 
