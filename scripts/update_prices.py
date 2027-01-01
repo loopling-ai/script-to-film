@@ -5,8 +5,8 @@
 
 Reads the two rates off https://loopling.ai/pricing, where they stand as data (schema.org offers, no key needed), and
 rewrites every block between `<!-- prices:start KIND key=value ... -->` and `<!-- prices:end -->`. Text outside the
-markers is never touched. A file is written only when a figure changed; the date in a block moves only then, so a second
-run with the same prices changes nothing.
+markers is never touched. A file is written only when a figure changed or a new month began; the date in a block moves
+only then, so a second run that day changes nothing.
 
 Kinds:
   table  seconds=15,30,...         What a film of each length costs at each size, a row a length, with the day it was read.
@@ -86,6 +86,12 @@ def rewrite(text: str, rates: dict[str, Decimal], day: str, keep_dates: bool) ->
     return BLOCK.sub(one, text)
 
 
+def month_turned(text: str, today: str) -> bool:
+    """Whether a block still shows a day of an earlier month than `today` ("January 1, 2027")."""
+    shown = [DATE_IN_BLOCK.search(block[2]) for block in BLOCK.finditer(text)]
+    return any(day[1].split()[::2] != today.split()[::2] for day in shown if day)
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("files", nargs="+")
@@ -106,7 +112,7 @@ def main(argv: list[str]) -> int:
         print(f"Prices left as they were: {err}", file=sys.stderr)
         return 1
     for path, text in texts.items():
-        if rewrite(text, rates, today, keep_dates=True) == text:
+        if rewrite(text, rates, today, keep_dates=True) == text and not month_turned(text, today):
             print(f"{path}: " + ("no figure changed" if BLOCK.search(text) else "no price blocks"))
         else:
             pathlib.Path(path).write_text(fresh[path], encoding="utf-8")

@@ -16,8 +16,9 @@ No key? Add [loopling's MCP server](https://github.com/loopling-ai/video-generat
 
 ## With the API
 
+1. Send the script. With `"max_price_usd": 0` the film waits for your yes, and nothing is charged.
+
 ```bash
-# 1. Send the script. With 0 the film waits for your yes, and nothing is charged.
 curl https://loopling.ai/v1/films \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -H "Content-Type: application/json" \
@@ -28,12 +29,18 @@ curl https://loopling.ai/v1/films \
     "resolution": "1080p",
     "max_price_usd": 0
   }'
+```
 
-# 2. Read the script and the price. FILM is the id in the first answer.
+2. Read the script and the price. `$FILM` is the `id` in the first answer.
+
+```bash
 curl https://loopling.ai/v1/films/$FILM \
   -H "Authorization: Bearer $LOOPLING_API_KEY"
+```
 
-# 3. Say yes to the version you read. The film is made, and charged when it is delivered.
+3. Say yes to the version you read. The film is made, and charged when it is delivered.
+
+```bash
 curl https://loopling.ai/v1/films/$FILM/approve \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -H "Content-Type: application/json" \
@@ -112,7 +119,7 @@ No script at hand? `examples/half-a-loaf.fountain` is one. To see all of it with
 | 5 minutes | $90 | $135 |
 | 10 minutes | $180 | $270 |
 
-US dollars for the finished film: $0.30 a second at 720p, $0.45 at 1080p. From [loopling.ai/pricing](https://loopling.ai/pricing), read on December 26, 2026.
+US dollars for the finished film: $0.30 a second at 720p, $0.45 at 1080p. From [loopling.ai/pricing](https://loopling.ai/pricing), read on January 1, 2027.
 <!-- prices:end -->
 
 - The studio's script costs nothing. Neither does a film that fails.

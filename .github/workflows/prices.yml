@@ -2,7 +2,7 @@ name: Prices
 
 # Once a day, rewrite every price between the <!-- prices:start --> and <!-- prices:end --> markers
 # from the public price page, https://loopling.ai/pricing.
-# No key and no secret: the page is public. A commit lands only when a figure changed.
+# No key and no secret: the page is public. A commit lands only when a figure changed or a new month began.
 
 on:
   schedule:
