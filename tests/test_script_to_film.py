@@ -648,8 +648,10 @@ class Prices(Case):
             self.assertIn(row, text)
         self.assertIn("-->$27 at 720p or $40.50 at 1080p<!--", text)
 
-        self.assertIn("no figure changed", self.rewrite(self.PAGE, page, day="2027-01-09")[1])
+        self.assertIn("no figure changed", self.rewrite(self.PAGE, page, day="2026-12-30")[1])
         self.assertEqual(page.read_text(), text)
+        self.rewrite(self.PAGE, page, day="2027-01-01")  # the same figures in a new month: the day alone moves
+        self.assertEqual(page.read_text(), text.replace("December 26, 2026", "January 1, 2027"))
         self.rewrite(self.PAGE.replace("9.00", "8.40"), page, day="2027-01-09")
         self.assertIn("| 60 seconds | $16.80 | $27 |", page.read_text())
         self.assertIn("read on January 9, 2027.", page.read_text())
